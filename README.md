@@ -6,55 +6,6 @@ jadi tidak perlu `npm install`.
 
 ## Skema Relasi Tabel
 
-```mermaid
-erDiagram
-    users ||--o{ reservations : "membuat"
-    users |o--o{ reservations : "memverifikasi"
-    sport_categories ||--o{ courts : "memiliki"
-    courts ||--o{ reservations : "dipesan"
-
-    users {
-        bigint id PK
-        string name
-        string email UK
-        string phone
-        enum role "admin, user"
-        int points
-        string password
-    }
-    sport_categories {
-        bigint id PK
-        string name UK
-        text description
-    }
-    courts {
-        bigint id PK
-        bigint sport_category_id FK
-        string name UK
-        int price_per_hour
-        string image
-        boolean is_active
-        int total_hours_used
-    }
-    reservations {
-        bigint id PK
-        string code UK
-        bigint user_id FK
-        bigint court_id FK
-        enum type "booking, maintenance"
-        date booking_date
-        time start_time
-        time end_time
-        int duration_hours
-        int price_per_hour
-        int total_price
-        int penalty
-        enum status "pending, approved, rejected, completed, cancelled"
-        string payment_proof
-        bigint verified_by FK
-    }
-```
-
 | Relasi | Eloquent |
 |---|---|
 | User → Reservation | `hasMany` / `belongsTo` |
